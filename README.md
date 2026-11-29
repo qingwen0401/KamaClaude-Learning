@@ -1,29 +1,36 @@
-# KamaClaude Learning
+# KamaClaude
 
-记录我学习 [KamaClaude](https://github.com/youngyangyang04/KamaClaude) 的过程，包括源码阅读、阶段笔记、环境配置、问题排查和实验总结。
+本地 AI Agent 系统。`kama-core` 作为常驻守护进程处理所有任务，`kama`（CLI）和 `kama-tui`（TUI）通过 TCP loopback 与之通信。
 
-## 学习目标
+## 环境要求
 
-* 理解 KamaClaude 的整体架构和运行流程
-* 按 Stage 阅读源码，记录关键设计
-* 整理 Windows + WSL2 环境配置与踩坑经验
-* 记录实验过程、测试结果和个人理解
+| 依赖 | 版本 |
+|------|------|
+| 操作系统 | macOS / Linux |
+| Python | 3.12.x |
+| [uv](https://docs.astral.sh/uv/) | ≥ 0.4 |
 
-## 学习笔记
+安装 uv（若尚未安装）：
 
-| 主题       | 内容                            |
-| -------- | ----------------------------- |
-| 环境配置     | Windows、WSL2、Ubuntu、Python、uv |
-| S0       | 骨架与协议契约                       |
-| S1       | Agent 最小闭环                    |
-| S2 及后续阶段 | 随学习进度持续补充                     |
-| 踩坑记录     | 环境、依赖、测试与调试问题                 |
+```bash
+curl -LsSf https://astral.sh/uv/install.sh | sh
+```
 
-## 仓库原则
+Python 3.12 由 uv 自动管理，无需手动安装。
 
-* 本仓库是独立的个人学习记录，不是上游项目的 Fork。
-* `QingClaude` 用于跟踪上游源码和进行代码实验。
-* 本仓库主要保存学习笔记、实验总结和个人原创内容。
-* 不提交 API Key、`.env`、个人凭据或其他敏感信息。
+## 快速开始
 
-持续学习，持续记录。
+```bash
+git clone <repo> && cd KamaClaude
+uv sync
+cp .env.example .env        # 按需修改
+
+uv run kama-core &          # 启动守护进程（后台）
+uv run kama ping            # 验证连通：应返回 pong
+uv run kama --version       # 应输出 0.0.1
+```
+
+## 文档
+
+- **[RUNBOOK.md](./RUNBOOK.md)** — 完整操作参考：配置、开发命令、故障排查
+- **[WIRE_PROTOCOL.md](./WIRE_PROTOCOL.md)** — IPC 协议定义（由代码生成，勿手动编辑）
